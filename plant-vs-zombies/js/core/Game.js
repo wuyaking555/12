@@ -25,11 +25,13 @@ export class Game {
         this.ctx = canvas.getContext('2d');
         this.canvas.width = GAME_WIDTH;
         this.canvas.height = GAME_HEIGHT;
+        console.log('Canvas initialized:', GAME_WIDTH, GAME_HEIGHT);
 
         this.gameMap = new GameMap();
         this.gameLoop = new GameLoop(this.update.bind(this));
         this.eventManager = new EventManager();
         this.eventManager.setCanvas(canvas);
+        this.eventManager.bindEvents();
 
         this.ui = new GameUI();
         this.waveManager = new WaveManager();
@@ -37,6 +39,7 @@ export class Game {
         this.audioManager = new AudioManager();
 
         this.state = GAME_STATES.MENU;
+        console.log('Game state set to:', this.state);
         this.selectedPlantType = null;
         this.projectiles = [];
         this.zombies = [];
@@ -89,7 +92,11 @@ export class Game {
     }
 
     start() {
-        this.audioManager.init();
+        try {
+            this.audioManager.init();
+        } catch (e) {
+            console.warn('Audio init failed:', e);
+        }
         this.gameLoop.start();
         this.render();
     }
@@ -416,8 +423,8 @@ export class Game {
     }
 
     isClickInMenu(pos) {
-        return pos.x >= GAME_WIDTH / 2 - 100 && pos.x <= GAME_WIDTH / 2 + 100 &&
-               pos.y >= 300 && pos.y <= 350;
+        return pos.x >= GAME_WIDTH / 2 - 120 && pos.x <= GAME_WIDTH / 2 + 120 &&
+               pos.y >= 290 && pos.y <= 360;
     }
 
     togglePause() {
@@ -453,14 +460,21 @@ export class Game {
 
     render() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        console.log('Rendering, state:', this.state);
 
         if (this.state === GAME_STATES.MENU) {
+            console.log('Rendering menu...');
             this.renderMenu();
         } else {
+            console.log('Rendering game...');
             this.renderGame();
         }
 
         requestAnimationFrame(() => this.render());
+    }
+
+    forceRender() {
+        this.render();
     }
 
     renderMenu() {

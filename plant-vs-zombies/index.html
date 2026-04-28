@@ -64,7 +64,16 @@
 
         setTimeout(() => {
             updateLoading(100, '准备就绪！');
-        }, 2000);
+        }, 1000);
+
+        window.hideLoadingScreen = function() {
+            if (loadingScreen) {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 300);
+            }
+        }
     </script>
 </body>
 </html>

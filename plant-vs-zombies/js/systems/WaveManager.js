@@ -33,54 +33,53 @@ export class WaveManager {
 
     generateWaveZombies(wave) {
         const zombies = [];
+        const interval = WAVE_CONFIG.SPAWN_INTERVAL;
 
         if (wave === 1) {
-            for (let i = 0; i < 3; i++) {
-                zombies.push({ type: ZOMBIE_TYPES.BASIC, delay: i * 1000 });
+            for (let i = 0; i < 2; i++) {
+                zombies.push({ type: ZOMBIE_TYPES.BASIC, delay: i * interval });
             }
         } else if (wave === 2 || wave === 3) {
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; i < 2; i++) {
                 zombies.push({
                     type: Math.random() > 0.5 ? ZOMBIE_TYPES.BASIC : ZOMBIE_TYPES.CONE,
-                    delay: i * 800
+                    delay: i * interval
                 });
             }
         } else if (wave === 4 || wave === 5) {
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < 3; i++) {
                 const rand = Math.random();
                 let type = ZOMBIE_TYPES.BASIC;
                 if (rand > 0.6) type = ZOMBIE_TYPES.CONE;
                 else if (rand > 0.3) type = ZOMBIE_TYPES.BUCKET;
-                zombies.push({ type, delay: i * 700 });
+                zombies.push({ type, delay: i * interval });
             }
         } else if (wave === 6) {
             zombies.push({ type: ZOMBIE_TYPES.FLAG, delay: 0 });
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 3; i++) {
                 const rand = Math.random();
                 let type = ZOMBIE_TYPES.BASIC;
                 if (rand > 0.5) type = ZOMBIE_TYPES.CONE;
                 else if (rand > 0.2) type = ZOMBIE_TYPES.BUCKET;
-                zombies.push({ type, delay: (i + 1) * 600 });
+                zombies.push({ type, delay: (i + 1) * interval });
             }
         } else if (wave >= 7 && wave <= 9) {
-            for (let i = 0; i < 7; i++) {
+            for (let i = 0; i < 4; i++) {
                 const rand = Math.random();
                 let type = ZOMBIE_TYPES.BASIC;
                 if (rand > 0.7) type = ZOMBIE_TYPES.CONE;
                 else if (rand > 0.4) type = ZOMBIE_TYPES.BUCKET;
-                else if (rand > 0.2) type = ZOMBIE_TYPES.FLAG;
-                zombies.push({ type, delay: i * 500 });
+                zombies.push({ type, delay: i * interval });
             }
         } else if (wave === 10) {
             zombies.push({ type: ZOMBIE_TYPES.FLAG, delay: 0 });
-            zombies.push({ type: ZOMBIE_TYPES.FOOTBALL, delay: 500 });
-            for (let i = 0; i < 8; i++) {
+            zombies.push({ type: ZOMBIE_TYPES.FOOTBALL, delay: interval });
+            for (let i = 0; i < 4; i++) {
                 const rand = Math.random();
                 let type = ZOMBIE_TYPES.BASIC;
                 if (rand > 0.6) type = ZOMBIE_TYPES.CONE;
                 else if (rand > 0.3) type = ZOMBIE_TYPES.BUCKET;
-                else if (rand > 0.15) type = ZOMBIE_TYPES.FOOTBALL;
-                zombies.push({ type, delay: (i + 2) * 400 });
+                zombies.push({ type, delay: (i + 2) * interval });
             }
         }
 

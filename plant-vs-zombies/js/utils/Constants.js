@@ -37,8 +37,8 @@ export const PLANT_CONFIG = {
         cost: 50,
         health: 100,
         cooldown: 7500,
-        sunProductionInterval: 7500,
-        sunProductionAmount: 50
+        sunProductionInterval: 6000,
+        sunProductionAmount: 75
     },
     [PLANT_TYPES.PEASHOOTER]: {
         cost: 100,
@@ -127,18 +127,18 @@ export const GAME_STATES = {
 };
 
 export const SUN_CONFIG = {
-    INITIAL_AMOUNT: 150,
-    DROP_INTERVAL: 10000,
-    SUNFLOWER_INTERVAL: 7500,
-    LIFETIME: 8000,
-    VALUE: 25,
+    INITIAL_AMOUNT: 250,
+    DROP_INTERVAL: 8000,
+    SUNFLOWER_INTERVAL: 6000,
+    LIFETIME: 12000,
+    VALUE: 35,
     FALL_SPEED: 0.5
 };
 
 export const WAVE_CONFIG = {
     TOTAL_WAVES: 10,
-    PREPARATION_TIME: 20000,
-    SPAWN_INTERVAL: 3000
+    PREPARATION_TIME: 25000,
+    SPAWN_INTERVAL: 5000
 };
 
 export const COLORS = {

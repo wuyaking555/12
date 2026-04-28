@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐍 贪吃蛇</h1>
+            <div class="game-info">
+                <div class="score">
+                    <span>分数: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score">
+                    <span>最高分: </span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <canvas id="gameCanvas"></canvas>
+                <div class="game-over" id="gameOver">
+                    <h2>游戏结束!</h2>
+                    <p>最终得分: <span id="final-score">0</span></p>
+                    <button id="restart-btn">重新开始</button>
+                </div>
+                <div class="start-screen" id="startScreen">
+                    <h2>🐍 贪吃蛇游戏</h2>
+                    <div class="difficulty">
+                        <label>选择难度:</label>
+                        <select id="difficulty">
+                            <option value="easy">简单 (慢)</option>
+                            <option value="medium" selected>中等 (正常)</option>
+                            <option value="hard">困难 (快)</option>
+                        </select>
+                    </div>
+                    <button id="start-btn">开始游戏</button>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>游戏说明</h3>
+                <ul>
+                    <li>⬆️ ⬇️ ⬅️ ➡️ 使用方向键控制蛇的移动方向</li>
+                    <li>🍎 吃到红色食物可以让蛇变长并获得分数</li>
+                    <li>💀 碰到墙壁或蛇自身时游戏结束</li>
+                    <li>🎯 尝试获取更高的分数！</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>使用方向键控制 | 空格键暂停</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

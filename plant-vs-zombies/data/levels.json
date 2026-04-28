@@ -1,0 +1,204 @@
+{
+    "levels": [
+        {
+            "id": 1,
+            "name": "草地上的早晨",
+            "description": "学习基本的植物种植和防御",
+            "difficulty": 1,
+            "initialSun": 150,
+            "totalWaves": 10,
+            "waveConfig": [
+                {
+                    "wave": 1,
+                    "zombies": [
+                        { "type": "basic", "count": 3 }
+                    ],
+                    "spawnDelay": 3000
+                },
+                {
+                    "wave": 2,
+                    "zombies": [
+                        { "type": "basic", "count": 3 },
+                        { "type": "cone", "count": 1 }
+                    ],
+                    "spawnDelay": 2800
+                },
+                {
+                    "wave": 3,
+                    "zombies": [
+                        { "type": "basic", "count": 4 },
+                        { "type": "cone", "count": 2 }
+                    ],
+                    "spawnDelay": 2500
+                },
+                {
+                    "wave": 4,
+                    "zombies": [
+                        { "type": "basic", "count": 3 },
+                        { "type": "cone", "count": 2 },
+                        { "type": "bucket", "count": 1 }
+                    ],
+                    "spawnDelay": 2300
+                },
+                {
+                    "wave": 5,
+                    "zombies": [
+                        { "type": "basic", "count": 4 },
+                        { "type": "cone", "count": 2 },
+                        { "type": "bucket", "count": 2 }
+                    ],
+                    "spawnDelay": 2200
+                },
+                {
+                    "wave": 6,
+                    "zombies": [
+                        { "type": "flag", "count": 1 },
+                        { "type": "basic", "count": 5 },
+                        { "type": "cone", "count": 3 },
+                        { "type": "bucket", "count": 2 }
+                    ],
+                    "spawnDelay": 2000
+                },
+                {
+                    "wave": 7,
+                    "zombies": [
+                        { "type": "basic", "count": 4 },
+                        { "type": "cone", "count": 3 },
+                        { "type": "bucket", "count": 3 }
+                    ],
+                    "spawnDelay": 2000
+                },
+                {
+                    "wave": 8,
+                    "zombies": [
+                        { "type": "basic", "count": 5 },
+                        { "type": "cone", "count": 4 },
+                        { "type": "bucket", "count": 3 }
+                    ],
+                    "spawnDelay": 1800
+                },
+                {
+                    "wave": 9,
+                    "zombies": [
+                        { "type": "basic", "count": 6 },
+                        { "type": "cone", "count": 4 },
+                        { "type": "bucket", "count": 3 }
+                    ],
+                    "spawnDelay": 1500
+                },
+                {
+                    "wave": 10,
+                    "zombies": [
+                        { "type": "flag", "count": 1 },
+                        { "type": "football", "count": 2 },
+                        { "type": "basic", "count": 5 },
+                        { "type": "cone", "count": 4 },
+                        { "type": "bucket", "count": 4 }
+                    ],
+                    "spawnDelay": 1200
+                }
+            ],
+            "availablePlants": [
+                "sunflower",
+                "peashooter",
+                "wallnut",
+                "snowpea",
+                "cherrybomb",
+                "repeater"
+            ],
+            "bonusSunDrop": true,
+            "sunDropInterval": 10000,
+            "preparationTime": 20000
+        }
+    ],
+    "zombieTypes": {
+        "basic": {
+            "name": "普通僵尸",
+            "health": 100,
+            "speed": 0.3,
+            "attack": 10,
+            "availableFromWave": 1
+        },
+        "cone": {
+            "name": "路障僵尸",
+            "health": 200,
+            "speed": 0.35,
+            "attack": 10,
+            "accessoryHealth": 100,
+            "availableFromWave": 2
+        },
+        "bucket": {
+            "name": "铁桶僵尸",
+            "health": 400,
+            "speed": 0.25,
+            "attack": 10,
+            "accessoryHealth": 300,
+            "availableFromWave": 3
+        },
+        "flag": {
+            "name": "旗帜僵尸",
+            "health": 100,
+            "speed": 0.5,
+            "attack": 10,
+            "availableFromWave": 6
+        },
+        "football": {
+            "name": "橄榄球僵尸",
+            "health": 500,
+            "speed": 0.5,
+            "attack": 15,
+            "availableFromWave": 10
+        }
+    },
+    "plantTypes": {
+        "sunflower": {
+            "name": "向日葵",
+            "cost": 50,
+            "health": 100,
+            "cooldown": 7500,
+            "sunProductionInterval": 7500,
+            "sunProductionAmount": 50
+        },
+        "peashooter": {
+            "name": "豌豆射手",
+            "cost": 100,
+            "health": 100,
+            "cooldown": 5000,
+            "attackInterval": 1500,
+            "damage": 20
+        },
+        "wallnut": {
+            "name": "坚果墙",
+            "cost": 50,
+            "health": 400,
+            "cooldown": 30000
+        },
+        "snowpea": {
+            "name": "寒冰射手",
+            "cost": 175,
+            "health": 100,
+            "cooldown": 7500,
+            "attackInterval": 1500,
+            "damage": 20,
+            "slowEffect": 0.5,
+            "slowDuration": 2000
+        },
+        "cherrybomb": {
+            "name": "樱桃炸弹",
+            "cost": 150,
+            "health": 100,
+            "cooldown": 50000,
+            "explosionRadius": 1,
+            "explosionDamage": 100
+        },
+        "repeater": {
+            "name": "双发射手",
+            "cost": 200,
+            "health": 100,
+            "cooldown": 5000,
+            "attackInterval": 750,
+            "damage": 20,
+            "shotsPerAttack": 2
+        }
+    }
+}

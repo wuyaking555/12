@@ -1,0 +1,252 @@
+#game-canvas {
+    background: #3d6b1e;
+}
+
+.game-toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, #b8c4a8 0%, #a8b498 100%);
+    border-bottom: 3px solid #8b7355;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.game-seed-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(0deg, #c4d4a8 0%, #b8c89c 100%);
+    border-top: 3px solid #8b7355;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    gap: 15px;
+    z-index: 10;
+}
+
+.seed-card {
+    position: relative;
+    width: 70px;
+    height: 90px;
+    background: #f5f5dc;
+    border: 3px solid #8b7355;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.seed-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.seed-card.selected {
+    border-color: #ffcc00;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+}
+
+.seed-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.seed-card.disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.seed-card-cooldown {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    padding: 2px 0;
+}
+
+.sun-counter {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.sun-icon {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #ffd54f 0%, #ffca28 50%, #ff8f00 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+
+.sun-amount {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    min-width: 60px;
+}
+
+.wave-indicator {
+    position: absolute;
+    top: 17px;
+    right: 70px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.wave-indicator .label {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.wave-indicator .value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff9800;
+}
+
+.wave-indicator.warning .value {
+    color: #f44336;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.pause-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #8b7355;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.pause-button:hover {
+    background: rgba(139, 115, 85, 0.5);
+}
+
+.pause-icon {
+    display: flex;
+    gap: 4px;
+}
+
+.pause-icon span {
+    width: 6px;
+    height: 20px;
+    background: #fff;
+    border-radius: 2px;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.overlay-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    margin-bottom: 30px;
+}
+
+.overlay-stats {
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.overlay-button {
+    background: linear-gradient(180deg, #4caf50 0%, #388e3c 100%);
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.overlay-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+}
+
+.overlay-button.secondary {
+    background: linear-gradient(180deg, #757575 0%, #616161 100%);
+    box-shadow: 0 4px 15px rgba(117, 117, 117, 0.4);
+}
+
+.overlay-button.secondary:hover {
+    box-shadow: 0 6px 20px rgba(117, 117, 117, 0.6);
+}
+
+.victory-overlay .overlay-title {
+    color: #ffeb3b;
+}
+
+.defeat-overlay .overlay-title {
+    color: #f44336;
+}
+
+.grid-cell {
+    position: absolute;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+.grid-cell:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.grid-cell.planted {
+    background: transparent;
+}
+
+.grid-cell.invalid {
+    background: rgba(244, 67, 54, 0.3);
+}

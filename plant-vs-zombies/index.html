@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="植物大战僵尸 - 经典塔防游戏">
+    <meta name="keywords" content="植物大战僵尸, 塔防游戏, HTML5游戏">
+    <meta name="author" content="PvZ Game">
+    <title>植物大战僵尸 | Plants vs Zombies</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+</head>
+<body>
+    <div id="game-container">
+        <div id="loading-screen">
+            <div class="loading-title">植物大战僵尸</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <div class="loading-text" id="loading-text">加载中...</div>
+        </div>
+
+        <canvas id="game-canvas" width="720" height="600"></canvas>
+
+        <button class="sound-toggle" id="sound-toggle" title="音效开关">🔊</button>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+    <script>
+        let loadProgress = 0;
+        const loadingBar = document.getElementById('loading-bar');
+        const loadingText = document.getElementById('loading-text');
+        const loadingScreen = document.getElementById('loading-screen');
+
+        function updateLoading(progress, text) {
+            loadProgress = Math.min(100, progress);
+            if (loadingBar) loadingBar.style.width = loadProgress + '%';
+            if (loadingText) loadingText.textContent = text || '加载中... ' + Math.floor(loadProgress) + '%';
+
+            if (loadProgress >= 100) {
+                setTimeout(() => {
+                    if (loadingScreen) {
+                        loadingScreen.classList.add('hidden');
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }
+                }, 300);
+            }
+        }
+
+        updateLoading(20, '加载资源...');
+
+        window.addEventListener('load', () => {
+            updateLoading(60, '初始化游戏...');
+
+            setTimeout(() => {
+                updateLoading(100, '准备就绪！');
+            }, 500);
+        });
+
+        setTimeout(() => {
+            updateLoading(100, '准备就绪！');
+        }, 2000);
+    </script>
+</body>
+</html>
